@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="Super Web and Sec Builder Skill - Pipeline em 5 fases para CRO, Anti-IA, Design System, SEO e AppSec">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base Canvas (#0F172A - DevTools/SaaS Dark Palette from Phase 3) -->
+  <rect width="1200" height="440" rx="16" fill="#0F172A"/>
+  <rect width="1200" height="440" rx="16" fill="url(#grid)" opacity="0.65"/>
+  <rect x="1" y="1" width="1198" height="438" rx="15" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Top Window Chrome -->
+  <rect x="0" y="0" width="1200" height="44" rx="16" fill="#0B1120"/>
+  <rect x="0" y="28" width="1200" height="16" fill="#0B1120"/>
+  <line x1="0" y1="44" x2="1200" y2="44" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="28" cy="22" r="5" fill="#475569"/>
+  <circle cx="46" cy="22" r="5" fill="#475569"/>
+  <circle cx="64" cy="22" r="5" fill="#475569"/>
+  <text x="92" y="26" fill="#94A3B8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="12">super-web-sec-builder / SKILL.md — Progressive Disclosure v1.0</text>
+  <rect x="1032" y="11" width="144" height="22" rx="4" fill="#052E16" stroke="#166534" stroke-width="1"/>
+  <circle cx="1047" cy="22" r="3.5" fill="#22C55E"/>
+  <text x="1058" y="26" fill="#86EFAC" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="11" font-weight="600">APPSEC VERIFIED</text>
+
+  <!-- Left Column: Hero Copy (CRO + Anti-AI) -->
+  <text x="56" y="108" fill="#38BDF8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.2">AGENT SKILL • FRAMEWORK-AGNOSTIC</text>
+
+  <text x="56" y="156" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="40" font-weight="700">Interfaces web rápidas,</text>
+  <text x="56" y="204" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="40" font-weight="700">legíveis e blindadas.</text>
+
+  <text x="56" y="248" fill="#CBD5E1" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="17">Unifica CRO, escrita anti-IA, Design System WCAG, SEO técnico e auditoria</text>
+  <text x="56" y="274" fill="#CBD5E1" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="17">defensiva de código em 5 fases carregadas apenas sob demanda.</text>
+
+  <!-- Command CTA Pill -->
+  <rect x="56" y="310" width="520" height="52" rx="8" fill="#020617" stroke="#334155" stroke-width="1.5"/>
+  <text x="76" y="341" fill="#22C55E" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="15" font-weight="700">$</text>
+  <text x="98" y="341" fill="#F8FAFC" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="14.5">npx skills add DXPRO/super-web-sec-builder-skill</text>
+
+  <!-- Microcopy under CTA -->
+  <text x="56" y="392" fill="#94A3B8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="13">93 linhas no orquestrador  •  5 referências modulares  •  HTML / PHP / Tailwind / React</text>
+
+  <!-- Right Column: Live 5-Phase Execution Card -->
+  <rect x="656" y="78" width="488" height="318" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <rect x="656" y="78" width="488" height="44" rx="12" fill="#162032"/>
+  <rect x="656" y="106" width="488" height="16" fill="#162032"/>
+  <line x1="656" y1="122" x2="1144" y2="122" stroke="#334155" stroke-width="1"/>
+  <text x="678" y="105" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="13.5" font-weight="600">Pipeline de Execução Sob Demanda</text>
+  <text x="1032" y="105" fill="#94A3B8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="12">references/</text>
+
+  <!-- Row 1 -->
+  <rect x="676" y="138" width="448" height="42" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+  <text x="692" y="164" fill="#38BDF8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="12" font-weight="700">01</text>
+  <text x="722" y="164" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="13.5" font-weight="600">CRO &amp; Copywriting</text>
+  <text x="954" y="164" fill="#94A3B8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="11.5">Dobra + CTA + Prova</text>
+
+  <!-- Row 2 -->
+  <rect x="676" y="188" width="448" height="42" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+  <text x="692" y="214" fill="#38BDF8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="12" font-weight="700">02</text>
+  <text x="722" y="214" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="13.5" font-weight="600">Humanizer Anti-IA</text>
+  <text x="954" y="214" fill="#94A3B8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="11.5">Zero clichês de LLM</text>
+
+  <!-- Row 3 -->
+  <rect x="676" y="238" width="448" height="42" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+  <text x="692" y="264" fill="#38BDF8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="12" font-weight="700">03</text>
+  <text x="722" y="264" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="13.5" font-weight="600">Design System &amp; UI/UX</text>
+  <text x="954" y="264" fill="#94A3B8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="11.5">WCAG AA+ &amp; Tokens</text>
+
+  <!-- Row 4 -->
+  <rect x="676" y="288" width="448" height="42" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+  <text x="692" y="314" fill="#38BDF8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="12" font-weight="700">04</text>
+  <text x="722" y="314" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="13.5" font-weight="600">SEO Técnico &amp; Schema</text>
+  <text x="954" y="314" fill="#94A3B8" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="11.5">JSON-LD &amp; CWV</text>
+
+  <!-- Row 5 (Highlighted Security Gate) -->
+  <rect x="676" y="338" width="448" height="42" rx="6" fill="#052E16" stroke="#22C55E" stroke-width="1.2"/>
+  <text x="692" y="364" fill="#22C55E" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="12" font-weight="700">05</text>
+  <text x="722" y="364" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="13.5" font-weight="600">AppSec &amp; BugHunter</text>
+  <text x="954" y="364" fill="#86EFAC" font-family="'Cascadia Code', ui-monospace, Menlo, monospace" font-size="11.5">XSS / SQLi / IDOR / Keys</text>
+</svg>
