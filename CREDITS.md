@@ -14,7 +14,7 @@ Esta skill unificada sintetiza, adapta e reconcilia conceitos de cinco projetos 
 - **Repositório:** [https://github.com/nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
 - **Copyright:** Copyright (c) 2024 Next Level Builder
 - **Licença original:** MIT License
-- **Contribuição nesta skill:** Paletas semânticas por nicho validadas para contraste WCAG, pares tipográficos do Google Fonts, prioridades de acessibilidade, alvos de toque, responsividade e performance de renderização (destilados de forma autossuficiente em `references/03-design-ui-ux.md`).
+- **Contribuição nesta skill:** Paletas semânticas de partida por nicho, pares tipográficos do Google Fonts, prioridades de acessibilidade, alvos de toque, responsividade e performance de renderização (destilados em `references/03-design-ui-ux.md`; valide cada par real de contraste no projeto que os utilizar).
 
 ## 3. Marketing Skills (`cro`, `copywriting`, `seo-audit`, `schema`)
 - **Repositório:** [https://github.com/coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
@@ -36,6 +36,12 @@ Esta skill unificada sintetiza, adapta e reconcilia conceitos de cinco projetos 
 - **Módulos utilizados (apenas AppSec defensivo e engenharia de bugs):** Conceitos extraídos de `hunt-xss`, `hunt-sqli`, `hunt-csrf`, `hunt-ssrf`, `hunt-idor`, `hunt-open-redirect`, `hunt-file-upload`, `hunt-source-leak`, `hunt-spa-api`, `hunt-dom`, `hunt-cors`, `regression-hunting`, `triage-validation` (layer-ordering trap) e catálogo de padrões de segredos (`secret-patterns.md`).
 - **Módulos descartados intencionalmente:** Reconhecimento externo ofensivo, OSINT de pessoas, pipelines de submissão em plataformas de bug bounty (HackerOne/Bugcrowd) e exploração de infraestrutura corporativa/AD.
 - **Contribuição nesta skill:** Tradução das classes reais de vulnerabilidades web, varredura de segredos/source maps e validação de ordenação de camadas para um checklist puramente defensivo de código próprio e depuração estruturada em `references/05-security-bughunter.md`.
+
+## Referência opcional de template (não incorporada como código)
+
+- **Repositório:** [https://github.com/themeselection/materio-mui-nextjs-admin-template-free](https://github.com/themeselection/materio-mui-nextjs-admin-template-free)
+- **Uso nesta skill:** Referência opcional para estudar padrões de dashboard Next.js/React/MUI e orientar avaliação de templates em `references/08-template-reuse.md`. Nenhum código, asset ou componente do template foi copiado para esta skill.
+- **Licença e atribuição upstream:** O README do projeto informa MIT e pede atribuição à ThemeSelection no rodapé de aplicações que reutilizem o material. Se um projeto consumidor copiar código/assets, mantenha o aviso de licença e siga a atribuição do upstream.
 
 ---
 

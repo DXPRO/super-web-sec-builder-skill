@@ -19,11 +19,9 @@
 - **NoSQLi (MongoDB / Mongoose):** Nunca passe `req.body` ou `req.query` direto para `.find(req.query)`. Um objeto `{"$ne": ""}` ou `{"$regex": ".*"}` burla login/filtros. Valide tipos estritamente (`typeof x === 'string'`, Zod/Joi) e bloqueie `$where`.
 
 ### C. CSRF (Cross-Site Request Forgery)
-- **Cookies de sessão:** Defina sempre `HttpOnly; Secure; SameSite=Lax` (ou `Strict` quando não depender de links externos). Nunca use `SameSite=None` sem necessidade real.
-- **Ações que alteram estado (POST/PUT/PATCH/DELETE):**
-  - Nunca execute mutações de estado (ex.: alterar email, transferir, deletar) em requisições `GET`.
-  - Exija **token CSRF criptográfico ligado à sessão do usuário** (não apenas um token estático global, e rejeite se o campo estiver ausente ou vazio — nunca pule validação se o campo faltar).
-- **APIs JSON não são imunes por padrão:** Formulários HTML cross-origin conseguem enviar `Content-Type: text/plain` ou `application/x-www-form-urlencoded` sem preflight CORS. Valide **estritamente** no backend que `Content-Type` começa com `application/json` (rejeitando `text/plain` com `415 Unsupported Media Type`) além de exigir header customizado / token Bearer ou CSRF.
+- **Cookies de sessão:** Use `HttpOnly; Secure` em HTTPS e selecione `SameSite=Lax`/`Strict` de acordo com os fluxos legítimos. Só use `SameSite=None` quando necessário e sempre com `Secure`.
+- **Ações que alteram estado (POST/PUT/PATCH/DELETE):** Nunca execute mutações de estado em `GET`. Para autenticação enviada automaticamente pelo navegador (especialmente cookies), aplique proteção CSRF apropriada à arquitetura, como token ligado à sessão e/ou validação de origem conforme o framework. Não exija token CSRF de forma cega quando o mecanismo não usa credenciais ambientemente enviadas; registre o threat model e as proteções compensatórias. `SameSite` sozinho não deve ser presumido como proteção suficiente em todos os fluxos.
+- **APIs JSON não são imunes por padrão:** Rejeite tipos de conteúdo inesperados e avalie ataques via formulários cross-origin. `Content-Type: application/json` ou um header customizado pode ajudar, mas não substitui autenticação, autorização, CORS restritivo e proteção CSRF quando aplicável.
 
 ### D. IDOR / BOLA / BFLA (Quebra de Controle de Acesso em Objetos e Rotas)
 - **Login ≠ Autorização:** Todo endpoint de API — inclusive rotas ocultas em bundles SPA (`/api/v2/...`) ou GraphQL — deve validar **autenticação** E **posse do recurso (ownership)**.
@@ -93,7 +91,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self';
 ```
 
-> Ajuste `script-src`, `style-src` e `connect-src` conforme os domínios exatos de fontes/APIs usados pelo projeto (prefira `nonce` ou hashes em vez de `'unsafe-inline'` em scripts).
+> Este é um ponto de partida, não uma política universal. Ajuste `script-src`, `style-src`, `connect-src`, fontes, imagens e frames conforme o projeto; prefira nonces/hashes a `'unsafe-inline'` quando tecnicamente possível. Restrinja origens em vez de liberar `https:` sem necessidade e valide primeiro com `Content-Security-Policy-Report-Only`. Aplique HSTS somente depois de confirmar HTTPS e cobertura dos subdomínios afetados; `includeSubDomains` pode quebrar hosts que ainda não usam HTTPS.
 
 ---
 
@@ -110,3 +108,46 @@ Ao investigar um bug ou falha de segurança em código existente, siga esta orde
    - Outros verbos HTTP (`PUT`, `PATCH`, `DELETE`, `GET`)
    - Fluxos parecidos no mesmo módulo (ex.: cadastro vs edição de perfil).
 6. **Validar com teste positivo + teste negativo:** Confirme que o caso legítimo continua funcionando e que o payload/acesso indevido agora falha de forma segura (401/403/400 sem vazar stack trace ou dados internos).
+
+---
+
+## 5. Autenticação, sessões, autorização e privacidade
+
+- **Autenticação:** Identifique o provedor e o modelo de sessão existentes; não crie criptografia, fluxo de login ou armazenamento de senha próprio quando o projeto já usa solução mantida. Considere MFA/reautenticação conforme risco das operações. Proteja login, recuperação, convite e alteração de credenciais contra abuso e enumeração de contas.
+- **Sessões:** Defina expiração, rotação após autenticação ou mudança de privilégio, logout/invalidação, armazenamento seguro e resposta a roubo/revogação. Proteja cookies com atributos adequados e nunca coloque credenciais sensíveis em URL ou `localStorage` sem análise explícita.
+- **Autorização:** Modele ator × recurso × ação × tenant; negue por padrão. Faça checagem no servidor para cada requisição/ação, inclusive APIs, exportações, arquivos estáticos, tarefas em background e rotas não ligadas à navegação. IDs enviados pelo cliente selecionam objetos, mas não provam permissão.
+- **Dados:** Minimize dados retornados à UI, Server Components e logs. Remova ou reduza PII de logs; aplique retenção e acesso compatíveis com a necessidade. Escopo e filtros de um dashboard/exportação precisam respeitar as mesmas permissões do backend.
+- **Indexação:** `noindex`, `robots.txt`, URLs difíceis de adivinhar e esconder links não são autenticação nem autorização. Teste o acesso direto à rota e ao endpoint sem depender da interface.
+
+### Next.js (App Router e Pages Router)
+
+Classifique cada superfície de servidor separadamente: Server Actions, Route Handlers/API Routes, Server Components, páginas de dados, Draft Mode e integrações. Valide entradas não confiáveis, autentique e autorize o recurso no limite de confiança que todos os caminhos protegidos realmente percorrem. Middleware/Proxy pode filtrar ou redirecionar cedo, mas não deve ser a única autorização. Retorne DTOs mínimos ao browser e inclua usuário/tenant/audiência em cache quando isso alterar quais dados podem ser compartilhados. Corrija versões vulneráveis do framework.
+
+Consulte a [OWASP Next.js Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Nextjs_Security_Cheat_Sheet.html) e a documentação de segurança da versão alvo; não transplante controles de uma versão para outra sem verificar nomes de APIs e comportamento.
+
+---
+
+## 6. Verificação de dependências e portões de CI
+
+Ao importar ou manter dependências, confira lockfile, versão/runtime, manutenção, avisos e licenças. Use o gerenciador do projeto em modo frozen/locked quando houver lockfile. Execute auditoria de dependências e atualize pacotes por meio de testes; não faça upgrade em massa sem verificar compatibilidade.
+
+Adicione verificações proporcionais ao stack e ao risco:
+
+- lint, typecheck e testes unitários/integrados existentes;
+- scanner de dependências e alerta de vulnerabilidades;
+- scanner de segredos em arquivos e histórico relevante;
+- análise estática de segurança e testes negativos de autorização por ator/tenant;
+- testes de headers, cookies e CSP em ambiente de staging;
+- testes de acessibilidade e contrastes nos tokens/pares aprovados.
+
+Não alegue que uma ferramenta foi executada se não houver saída observável. Registre versão, comando, escopo, limitações e achados relevantes; revise falsos positivos sem apagar o registro.
+
+---
+
+## 7. Escopo, padrão de verificação e relatório
+
+Faça revisão de código em modo read-only por padrão. Testes ativos só podem atingir código/sistemas próprios ou explicitamente autorizados. Use local/staging por padrão. Não execute brute force, DoS, exploração destrutiva, exclusão de dados, alteração de contas, upload de payloads persistentes ou varredura ampla de produção sem autorização específica para aquele alvo e método.
+
+Use o [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) como catálogo de requisitos verificáveis e escolha o rigor de acordo com risco e contexto. Registre a versão (por exemplo, `v5.0.0`) junto aos identificadores para evitar ambiguidade entre versões. Não trate uma checklist curta como certificação ASVS.
+
+Para cada achado, forneça: identificador, gravidade e impacto, pré-condições/ator, rota e método quando aplicável, evidência mínima sem expor dados sensíveis, causa raiz, correção e teste positivo/negativo de regressão. Separe achado confirmado de hipótese e não declare segurança absoluta.

@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="#portugues-pt-br">
-  <img src="./assets/hero-banner.svg" alt="Super Web and Sec Builder Skill — Pipeline modular em 5 fases para CRO, Anti-IA, Design System WCAG, SEO e AppSec" width="100%">
+  <img src="./assets/hero-banner.svg" alt="Super Web and Sec Builder Skill — Pipeline modular em 5 fases para CRO, Anti-IA, dashboards, design systems, SEO e AppSec" width="100%">
 </a>
 
 <br>
@@ -31,13 +31,13 @@
 
 Agentes de código costumam cometer três erros ao construir sites e sistemas web: aplicam o mesmo visual genérico (gradientes roxos e cards iguais), escrevem textos cheios de frases feitas de IA e entregam formulários ou APIs sem checagem básica de XSS, IDOR ou vazamento de chaves.
 
-Quando você junta cinco guias gigantes em um único prompt, o modelo perde foco e gasta milhares de tokens antes de escrever a primeira linha de código. O **`super-web-sec-builder`** resolve isso dividindo o trabalho em um orquestrador leve de **93 linhas** ([`SKILL.md`](SKILL.md)) e **5 manuais técnicos independentes** na pasta `references/`, lidos apenas na fase em que são necessários.
+Quando você junta muitos guias em um único prompt, o modelo perde foco e gasta contexto antes de escrever a primeira linha de código. O **`super-web-sec-builder`** usa um orquestrador leve ([`SKILL.md`](SKILL.md)), **5 manuais centrais** e **3 módulos especializados** na pasta `references/`, carregados apenas quando a tarefa pede.
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong>93 linhas</strong><br><sub>Orquestrador principal leve</sub></td>
-    <td align="center" width="25%"><strong>5 guias sob demanda</strong><br><sub>Carregados fase a fase</sub></td>
-    <td align="center" width="25%"><strong>13 paletas WCAG AA+</strong><br><sub>Contrastes pré-validados</sub></td>
+    <td align="center" width="25%"><strong>5 fases</strong><br><sub>Orquestradas sob demanda</sub></td>
+    <td align="center" width="25%"><strong>5 + 3 referências</strong><br><sub>Manuais centrais e módulos específicos</sub></td>
+    <td align="center" width="25%"><strong>13 paletas de partida</strong><br><sub>Contraste medido nos pares realmente usados</sub></td>
     <td align="center" width="25%"><strong>Zero dependências</strong><br><sub>Sem Python ou scripts extras</sub></td>
   </tr>
 </table>
@@ -73,7 +73,7 @@ Antes de abrir qualquer guia, o agente classifica o pedido para não desperdiça
 | Tipo de Tarefa | Fases Executadas | O que é pulado |
 |---|---|---|
 | **Landing Page de Vendas / Produto** | `Fase 1 → 2 → 3 → 4 → 5` | Nada. Pipeline completo da oferta à segurança. |
-| **Sistema Web / Dashboard / Componente** | `Fase 3 → 4 (semântica) → 5` | Pula copywriting de vendas e Schema comercial. |
+| **Sistema Web / Dashboard / Design System / Componente** | `Fase 3 → 4 (semântica e acessibilidade) → 5` | Pula copywriting de vendas e Schema comercial. `noindex` reduz indexação, não controla acesso. |
 | **Auditoria de Segurança ou Bug Fix** | `Fase 5` (direto) | Pula Fases 1 a 4 e vai direto para código e AppSec. |
 | **Revisão de Copy / Artigo Público** | `Fase 1 → 2` (+ `Fase 4`) | Foca em conversão, remoção de clichês e meta tags. |
 
@@ -115,8 +115,10 @@ Clique em qualquer fase abaixo para inspecionar as regras exatas aplicadas ao se
 
 - **Regra das Duas Passagens:** o agente cria um plano visual (paleta + tipografia + layout) e executa uma autocrítica antes de escrever HTML/CSS.
 - **Combate a visuais genéricos:** proíbe gradiente roxo padrão sem motivo no briefing, kit idêntico de cards SaaS, eyebrow `ALL-CAPS` em todo título e uso de emojis como ícones.
-- **Tabela pronta de 13 paletas WCAG AA+ por nicho** (SaaS B2B, Fintech, Saúde, E-commerce, DevTools, Jurídico, Luxo, Gastronomia) + tokens CSS `:root` e 10 pares do Google Fonts.
-- **Acessibilidade e toque:** contraste `≥ 4.5:1`, alvos de `44×44px` em mobile, foco visível de teclado, formulários com `<label>` real e respeito a `prefers-reduced-motion`.
+- **Paletas de partida e tokens:** 13 combinações iniciais por nicho, tokens CSS `:root` e 10 pares do Google Fonts. Cada par real de foreground/background deve ser medido antes de declarar conformidade WCAG.
+- **Dashboards e design systems:** padrões de KPIs, filtros, tabelas, gráficos, estados de dados e responsividade em [`06-dashboard-patterns.md`](references/06-dashboard-patterns.md); tokens, componentes e governança em [`07-design-system.md`](references/07-design-system.md).
+- **Reaproveitamento de templates:** [`08-template-reuse.md`](references/08-template-reuse.md) cobre pesquisa, compatibilidade, dependências, licença e adaptação de inspiração Next.js/React para PHP ou HTML/CSS/JS.
+- **Acessibilidade e toque:** texto normal `≥ 4.5:1`, texto grande `≥ 3:1`, foco visível, formulários com `<label>` real e respeito a `prefers-reduced-motion`.
 
 </details>
 
@@ -126,7 +128,7 @@ Clique em qualquer fase abaixo para inspecionar as regras exatas aplicadas ao se
 <br>
 
 - **HTML5 semântico estrito:** `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>` e exatamente um `<h1>` por página sem pular níveis.
-- **Metadados e Core Web Vitals:** `<title>` (50–60 chars), `<meta description>`, canonical, Open Graph, `fetchpriority="high"` na imagem do hero, `width`/`height` reservados (`CLS < 0,1`) e `noindex` em painéis autenticados.
+- **Metadados e Core Web Vitals:** `<title>` (50–60 chars), `<meta description>`, canonical, Open Graph, `fetchpriority="high"` na imagem do hero, `width`/`height` reservados (`CLS < 0,1`) e `noindex` em painéis autenticados quando apropriado. `noindex` não substitui autenticação/autorização.
 - **JSON-LD atualizado:** usa `@graph` com `Organization`, `SoftwareApplication`, `Product`, `Article`, `LocalBusiness` e `BreadcrumbList`, alertando sobre recursos aposentados no Google (`FAQPage`, `HowTo` e `SearchAction`).
 
 </details>
@@ -138,7 +140,7 @@ Clique em qualquer fase abaixo para inspecionar as regras exatas aplicadas ao se
 
 - **Blindagem contra falhas web críticas:** XSS (DOM, SVG, `innerHTML`), SQLi/NoSQLi, CSRF (inclusive `text/plain` em APIs JSON), IDOR/BOLA/BFLA com escopo de `userId`/`tenantId`, SSRF (bloqueio de `169.254.169.254` e redirecionamentos), Open Redirect, Upload (magic bytes e Zip Slip), CORS e `postMessage`.
 - **Varredura de segredos e build:** checagem regex contra chaves AWS, Stripe, Anthropic/OpenAI, GitHub PATs e bloqueio de `.js.map` e `.env` em produção.
-- **Cabeçalhos HTTP:** `CSP`, `HSTS`, `X-Content-Type-Options: nosniff`, `X-Frame-Options` e `Referrer-Policy`.
+- **Verificação de segurança:** inclui autenticação, sessão, autorização, privacidade, dependências, escopo de testes, resultados positivos/negativos e referência versionada ao OWASP ASVS. Cabeçalhos HTTP devem ser adaptados e testados para o deployment real.
 - **Protocolo estruturado de depuração:** reprodução mínima, checagem da *Layer Ordering Trap* (erro 400 de parser vs auth) e busca de regressões em rotas irmãs (`/v1` vs `/v2`, outros verbos HTTP).
 
 </details>
@@ -180,7 +182,7 @@ Clique em qualquer fase abaixo para inspecionar as regras exatas aplicadas ao se
 
 <details>
 <summary><strong>Esta skill funciona sem Python ou ferramentas externas?</strong></summary>
-<p>Sim. Todo o conhecimento essencial (tabelas de paletas com hex validados, pares tipográficos, checklist anti-IA, JSON-LD e padrões defensivos de AppSec) foi destilado diretamente nos 5 arquivos Markdown em <code>references/</code>.</p>
+<p>Sim. A skill tem 5 manuais centrais e 3 módulos especializados em Markdown em <code>references/</code>. Não há dependência de scripts externos; as combinações de cores são pontos de partida e precisam de medição de contraste no contexto real.</p>
 </details>
 
 <details>
@@ -213,12 +215,12 @@ git clone https://github.com/DXPRO/super-web-sec-builder-skill.git .agent/skills
 
 ### Architecture & Smart Routing
 
-[`SKILL.md`](SKILL.md) acts solely as a **93-line orchestrator** that routes each request and loads the matching guide in `references/` only when that phase runs:
+[`SKILL.md`](SKILL.md) is a concise orchestrator that routes each request and loads the matching guide in `references/` only when that phase runs. Five core guides cover the phases; three optional modules add dashboard, design-system, and template-reuse workflows:
 
 | Task Type | Executed Phases | What Gets Skipped |
 |---|---|---|
 | **Sales / Product Landing Page** | `Phase 1 → 2 → 3 → 4 → 5` | Nothing — full pipeline from offer clarity to AppSec audit. |
-| **Web App / Dashboard / UI Component** | `Phase 3 → 4 (semantics only) → 5` | Skips marketing copywriting and commercial Schema. |
+| **Web App / Dashboard / Design System / UI Component** | `Phase 3 → 4 (semantics and accessibility) → 5` | Skips marketing copywriting and commercial Schema. `noindex` does not enforce access control. |
 | **Security Audit or Bug Fix** | `Phase 5` (direct) | Skips Phases 1–4 and jumps straight to code hardening and root-cause debugging. |
 | **Copy / Article Review** | `Phase 1 → 2` (+ `Phase 4` if public) | Focuses on conversion structure, AI-tell removal, and metadata. |
 
@@ -226,9 +228,9 @@ git clone https://github.com/DXPRO/super-web-sec-builder-skill.git .agent/skills
 
 1. **Phase 1 — Strategy, CRO & Copywriting** ([`references/01-cro-copywriting.md`](references/01-cro-copywriting.md)): Situation diagnosis, 5-second above-the-fold clarity, three-question quality gate, objection handling, and action-specific CTAs without fabricated stats.
 2. **Phase 2 — Anti-AI Humanizer Review** ([`references/02-humanizer-anti-ai.md`](references/02-humanizer-anti-ai.md)): Objective checklist removing LLM structural habits (not-X-but-Y contrasts, forced triads, self-answered questions, excessive em dashes, and empty hype).
-3. **Phase 3 — Design System, Color & UI** ([`references/03-design-ui-ux.md`](references/03-design-ui-ux.md)): Two-pass visual planning, anti-slop rules (no default purple gradients or repetitive card kits), 13 WCAG AA+ domain color palettes, 10 Google Font pairings, and accessible interaction/layout rules.
+3. **Phase 3 — Design System, Dashboards & UI** ([`references/03-design-ui-ux.md`](references/03-design-ui-ux.md)): Two-pass visual planning, anti-slop rules, starter color palettes requiring pair-by-pair contrast checks, and accessible interaction/layout rules. Optional guides: dashboards ([`06-dashboard-patterns.md`](references/06-dashboard-patterns.md)), design systems ([`07-design-system.md`](references/07-design-system.md)), and template reuse ([`08-template-reuse.md`](references/08-template-reuse.md)).
 4. **Phase 4 — Technical SEO & Schema Markup** ([`references/04-seo-schema.md`](references/04-seo-schema.md)): Semantic HTML5 landmarks, single `<h1>` hierarchy, Core Web Vitals (`LCP`, `INP`, `CLS`), and up-to-date JSON-LD (`@graph`) avoiding retired Google rich-result types.
-5. **Phase 5 — Defensive AppSec & Bug Hunting** ([`references/05-security-bughunter.md`](references/05-security-bughunter.md)): Actionable code-hardening checklists against XSS, SQLi/NoSQLi, CSRF (including `text/plain` JSON bypass), IDOR/BOLA/BFLA, SSRF, Open Redirect, unsafe uploads, CORS/`postMessage`, secret/source-map leaks, HTTP security headers, and structured root-cause debugging.
+5. **Phase 5 — Defensive AppSec & Bug Hunting** ([`references/05-security-bughunter.md`](references/05-security-bughunter.md)): Risk review, auth/session/authorization, dependency and secret checks, scoped testing, ASVS-based verification, framework-specific notes, and structured root-cause debugging.
 
 ---
 

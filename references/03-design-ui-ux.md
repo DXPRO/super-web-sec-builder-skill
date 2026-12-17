@@ -23,7 +23,7 @@ Nunca comece escrevendo HTML/CSS direto. Faça primeiro um **Plano Visual Compac
 
 ---
 
-## 2. Paletas Semânticas Validadas por Nicho (WCAG AA+)
+## 2. Paletas de Partida por Nicho
 
 Use variáveis CSS (`:root`) para desacoplar o design do framework (funciona em CSS puro, PHP, Tailwind v4 `@theme`, React, etc.). Contraste mínimo obrigatório: **4.5:1** para texto normal, **3:1** para texto grande (≥18pt/24px ou ≥14pt negrito) e bordas/ícones funcionais.
 
@@ -43,7 +43,11 @@ Use variáveis CSS (`:root`) para desacoplar o design do framework (funciona em 
 | **Jurídico / Governamental** | `#1E3A8A` | `#FFFFFF` | `#B45309` | `#F8FAFC` | `#FFFFFF` | `#0F172A` | `#475569` | `#CBD5E1` |
 | **Gastronomia / Restaurante** | `#92400E` | `#FFFFFF` | `#DC2626` | `#FFFBEB` | `#FFFFFF` | `#450A0A` | `#475569` | `#FDE68A` |
 
-> **Cor semântica de erro/perigo padrão:** `#DC2626` (light) / `#EF4444` (dark). Nunca transmita erro, sucesso ou status **apenas pela cor** — combine ícone/texto ou label explícito.
+> **As combinações abaixo são sementes de design, não paletas automaticamente conformes.** Valide o par real entre cada foreground e background em estados normal, hover, focus, pressed e disabled, nos temas claro/escuro. Ex.: branco em `#EA580C` tem contraste 3.56:1; branco em `#D97706`, 3.19:1; ambos ficam abaixo de 4.5:1 para texto normal. Escolha a cor de texto adequada ou altere o fundo antes de aprovar o par.
+>
+> **Cor semântica de erro/perigo padrão:** `#DC2626` (light) / `#EF4444` (dark). Nunca transmita erro, sucesso ou status **apenas pela cor** — combine ícone/texto ou label explícito. Calcule contraste para os pares concretos; não infira conformidade pelo nome da paleta.
+
+Limiares de referência da [WCAG 2.2, critério 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): **4.5:1** para texto normal e **3:1** para texto grande. O limiar menor aplica-se somente quando a definição de texto grande é atendida. Para gráficos, controles, foco e componentes não textuais, aplique o critério WCAG pertinente em vez de reutilizar automaticamente o limiar de texto.
 
 ### Template Universal de Tokens CSS (Agnóstico de Framework)
 ```css
@@ -86,6 +90,8 @@ Escolha **no máximo 2 famílias** (ou 1 família com variação intencional de 
 | **Máxima Legibilidade (WCAG)** | `Atkinson Hyperlegible` | `Atkinson Hyperlegible` | Acessibilidade prioritária, baixa visão |
 
 > Use `font-variant-numeric: tabular-nums` em preços, métricas, tabelas e contadores para impedir saltos visuais ao atualizar números.
+
+Para dashboards, leia também [Padrões de UX para dashboards](06-dashboard-patterns.md). Para tokens, temas e componentes compartilhados, leia [Construção de design systems](07-design-system.md). Para avaliar ou adaptar starters externos, leia [Descoberta e reutilização de templates](08-template-reuse.md).
 
 ---
 
