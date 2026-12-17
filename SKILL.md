@@ -21,6 +21,18 @@ Orquestrador modular em 5 fases para entregar interfaces, landing pages e sistem
 
 ---
 
+## Regra Universal Obrigatória de Copy para Interfaces
+
+Esta regra se aplica a todo texto novo ou reescrito que apareça em sites e aplicações, mesmo quando as Fases 1 e 2 forem puladas:
+
+- Não insira emojis ou pictogramas decorativos em títulos, botões, CTAs, links, navegação, rótulos, placeholders, alertas, mensagens ou corpo de página. Não use setas ou símbolos decorativos como parte do texto.
+- Não use travessão (`—`) nem meia-risca (`–`) como pontuação em copy nova. Reescreva com ponto, vírgula, dois-pontos ou parênteses. Para intervalos, escreva `de X a Y`. Preserve hífen ASCII em palavras compostas, nomes oficiais, código e URLs.
+- Escreva rótulos de ação com verbo e resultado real, sem promessas vagas. Não invente benefícios, prazos, preços, provas, clientes ou funcionalidades.
+- Preserve texto fornecido literalmente pelo usuário e requisitos legais ou de marca. Só abra exceção à regra de estilo quando o usuário pedir explicitamente; não acrescente esses elementos por iniciativa própria.
+- Antes da entrega, revise o texto visível e leia [references/02-humanizer-anti-ai.md](references/02-humanizer-anti-ai.md). Para headlines, landing pages e CTAs de conversão, leia também [references/01-cro-copywriting.md](references/01-cro-copywriting.md).
+
+---
+
 ## Matriz de Roteamento por Tipo de Tarefa
 
 Classifique a solicitação do usuário **antes de ler qualquer referência** para economizar contexto e evitar etapas irrelevantes:
@@ -44,7 +56,7 @@ Classifique a solicitação do usuário **antes de ler qualquer referência** pa
 - **Entregável da fase:**
   1. Diagnóstico do contexto (página nova, texto com voz existente ou edição pontual).
   2. Estrutura de seções orientada à conversão (Dobra Principal / Above the Fold, Prova Social, Dor/Solução, Como Funciona, Quebra de Objeções, Oferta e CTA).
-  3. Rascunho de títulos, subtítulos, microcopy e CTAs específicos (sem inventar métricas, clientes ou prêmios inexistentes; lacunas devem ser sinalizadas com `[NECESSÁRIO: dado real]`).
+  3. Rascunho de títulos, subtítulos, microcopy e CTAs específicos (sem emojis, símbolos decorativos ou travessões; sem inventar métricas, clientes ou prêmios; lacunas devem ser sinalizadas com `[NECESSÁRIO: dado real]`).
 
 ### Fase 2 — Revisão Anti-IA (Humanização)
 - **Quando executar:** Imediatamente após a Fase 1 (ou ao revisar qualquer texto voltado ao usuário final).
@@ -92,6 +104,7 @@ Classifique a solicitação do usuário **antes de ler qualquer referência** pa
 Antes de apresentar o resultado final ao usuário, confirme objetivamente:
 
 - [ ] **Copy & Tom (se aplicável):** Proposta de valor clara em 5 segundos, CTA específico e zero clichês de IA.
+- [ ] **Copy de Interface:** Sem emojis/símbolos decorativos ou travessões adicionados; rótulos descrevem ações reais e claims têm base nos dados fornecidos.
 - [ ] **UI & Acessibilidade (se aplicável):** Contraste medido em cada par real (≥ 4.5:1 para texto normal; ≥ 3:1 para texto grande e componentes não textuais aplicáveis), foco visível e tokens CSS consistentes.
 - [ ] **SEO & Semântica:** Um único `<h1>`, landmarks HTML5 corretos, dimensões explícitas em mídias (CLS < 0.1) e JSON-LD válido quando aplicável.
 - [ ] **AppSec & Bugs:** Nenhum sink HTML ou query insegura sem tratamento apropriado; autorização e entrada validadas no servidor, zero segredos expostos no cliente e headers documentados/testados conforme o deployment.

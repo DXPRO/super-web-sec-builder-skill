@@ -92,6 +92,7 @@ Clique em qualquer fase abaixo para inspecionar as regras exatas aplicadas ao se
 
 - **Diagnóstico em 3 cenários:** diferencia briefing do zero, texto com voz autoral já existente e edição pontual antes de alterar uma linha.
 - **Regra dos 5 segundos na dobra principal:** H1 com promessa concreta, subheadline de contexto, CTA orientado ao ganho (*"Criar conta grátis"*, nunca *"Enviar"*) e microcopy redutora de atrito.
+- **UI copy sem enfeites:** títulos, botões e mensagens não recebem emojis, setas decorativas ou travessões; rótulos descrevem a ação real.
 - **Portão das 3 perguntas:** toda frase precisa ser visualizável, falseável por fatos e incapaz de servir intacta no site do concorrente.
 - **Proibição de prova social inventada:** lacunas reais são sinalizadas com `[NECESSÁRIO: dado real]` em vez de números fictícios.
 
@@ -102,7 +103,8 @@ Clique em qualquer fase abaixo para inspecionar as regras exatas aplicadas ao se
 
 <br>
 
-- **Corte imediato de estruturas de LLM:** remove *"Não é X, é Y"*, listas negativas em trio (*"Sem X, sem Y, sem Z"*), perguntas auto-respondidas (*"O resultado?..."*), fechamentos de uma linha e travessões usados como muleta.
+- **Corte imediato de estruturas de LLM:** remove *"Não é X, é Y"*, listas negativas em trio (*"Sem X, sem Y, sem Z"*), perguntas auto-respondidas (*"O resultado?..."*), fechamentos de uma linha e pontuação estilística com travessões.
+- **Varredura obrigatória da UI:** sem emojis ou setas decorativas em textos de interface; sem travessão ou meia-risca na copy nova.
 - **Substituição por mecanismo real:** troca adjetivos vazios (*robusto, inovador, disruptivo, contínuo*) por tempo, ação e dado concreto.
 - **Ritmo natural:** varia o tamanho das seções e frases em voz ativa.
 
@@ -226,8 +228,8 @@ git clone https://github.com/DXPRO/super-web-sec-builder-skill.git .agent/skills
 
 ### What Each Phase Delivers
 
-1. **Phase 1 — Strategy, CRO & Copywriting** ([`references/01-cro-copywriting.md`](references/01-cro-copywriting.md)): Situation diagnosis, 5-second above-the-fold clarity, three-question quality gate, objection handling, and action-specific CTAs without fabricated stats.
-2. **Phase 2 — Anti-AI Humanizer Review** ([`references/02-humanizer-anti-ai.md`](references/02-humanizer-anti-ai.md)): Objective checklist removing LLM structural habits (not-X-but-Y contrasts, forced triads, self-answered questions, excessive em dashes, and empty hype).
+1. **Phase 1 — Strategy, CRO & Copywriting** ([`references/01-cro-copywriting.md`](references/01-cro-copywriting.md)): Situation diagnosis, 5-second above-the-fold clarity, specific and truthful CTAs, and a strict UI-copy rule against emojis, decorative arrows, and dash punctuation.
+2. **Phase 2 — Anti-AI Humanizer Review** ([`references/02-humanizer-anti-ai.md`](references/02-humanizer-anti-ai.md)): Objective checks for LLM habits, including staged contrasts, forced triads, self-answered questions, stylistic em/en dashes, decorative emoji, and empty hype.
 3. **Phase 3 — Design System, Dashboards & UI** ([`references/03-design-ui-ux.md`](references/03-design-ui-ux.md)): Two-pass visual planning, anti-slop rules, starter color palettes requiring pair-by-pair contrast checks, and accessible interaction/layout rules. Optional guides: dashboards ([`06-dashboard-patterns.md`](references/06-dashboard-patterns.md)), design systems ([`07-design-system.md`](references/07-design-system.md)), and template reuse ([`08-template-reuse.md`](references/08-template-reuse.md)).
 4. **Phase 4 — Technical SEO & Schema Markup** ([`references/04-seo-schema.md`](references/04-seo-schema.md)): Semantic HTML5 landmarks, single `<h1>` hierarchy, Core Web Vitals (`LCP`, `INP`, `CLS`), and up-to-date JSON-LD (`@graph`) avoiding retired Google rich-result types.
 5. **Phase 5 — Defensive AppSec & Bug Hunting** ([`references/05-security-bughunter.md`](references/05-security-bughunter.md)): Risk review, auth/session/authorization, dependency and secret checks, scoped testing, ASVS-based verification, framework-specific notes, and structured root-cause debugging.

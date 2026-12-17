@@ -43,8 +43,11 @@
 - **O que observar:** Afirmação completa seguida de vírgula e vários gerúndios ou adendos (*"...automatiza suas notas fiscais, garantindo tranquilidade, reduzindo erros e impulsionando seu crescimento."*).
 - **Correção:** Encerre a frase na afirmação principal. Se o segundo ponto importar, crie uma frase curta separada com um fato novo.
 
-### §7. Travessões (— / –) como muleta — RESTRITO
-- **Regra:** Zero travessões em headlines, subtítulos, botões, anúncios e microcopy. Em texto longo de página, no máximo 1 a 2 se realmente necessários. Substitua por vírgula, ponto final ou parênteses. (Mantenha hifens técnicos dentro de código/URLs.)
+### §7. Travessões (— / –) como pontuação estilística — BANIDOS por padrão
+- **Regra rígida:** Não use `—` (travessão) nem `–` (meia-risca) como pontuação em nenhuma copy nova de site ou aplicação, incluindo títulos, subtítulos, parágrafos, anúncios, CTAs, botões, navegação, rótulos, placeholders, erros, toasts e mensagens de sucesso.
+- Substitua por ponto, vírgula, dois-pontos ou parênteses. Escreva intervalos em português (`de 14 a 30 dias`) em vez de usar meia-risca.
+- Preserve hífen ASCII (`-`) em palavras compostas, nomes oficiais, identificadores, código e URLs. Preserve também strings exatas fornecidas pelo usuário ou impostas por texto legal/marca; não as replique como estilo para conteúdo novo.
+- **Exceção de preferência:** use travessão somente se o usuário pedir explicitamente aquela convenção editorial. A exceção cobre apenas o escopo pedido, não o restante da interface.
 
 ---
 
@@ -54,7 +57,7 @@
 - **Ritmo uniforme:** Se toda seção tem exatamente 1 título, 2 frases e 3 bullets de mesmo tamanho, o texto parece gerado em série. Varie o tamanho das frases e dedique mais espaço ao ponto mais importante.
 - **Evitar verbos simples (*ser*, *estar*, *ter*):** Troque *"atua como um hub central"*, *"ergue-se como um pilar"*, *"ostenta uma biblioteca de"* por *"é"*, *"tem"* ou o verbo da ação real (*"reúne"*, *"calcula"*).
 - **Negrito decorativo em toda lista:** Evite listar tudo no formato `- **Recurso X:** Descrição genérica.` em todas as seções. Use prosa limpa ou bullets com o benefício direto.
-- **Emojis e setas decorativas:** Remova `🚀 ✨ ✅ →` de títulos, cabeçalhos e listas em interfaces profissionais/B2B (use ícones SVG apenas onde houver função visual real).
+- **Emojis, pictogramas e setas decorativas:** Não acrescente emojis nem símbolos Unicode decorativos (`🚀`, `✨`, `✅`, `→`) em nenhum texto de interface, inclusive títulos, links, botões, navegação, labels, estados e mensagens. Se um ícone cumprir função, use SVG ou ícone da biblioteca do projeto, com nome acessível quando necessário; nunca substitua a label textual por emoji.
 - **Aforismos vazios ("sabedoria de LinkedIn"):** Corte frases como *"Velocidade é uma funcionalidade"* ou *"Boas ferramentas saem do caminho"*. Diga o tempo de resposta ou o passo que foi eliminado.
 
 ---
@@ -73,6 +76,8 @@ Evite ou elimine estas palavras quando aparecerem sem prova concreta:
 ## 5. Autoverificação Rápida (Antes de Avançar para a Fase 3)
 
 - [ ] Busque por `"não é"`, `"não apenas"`, `"sem "`, `"?"`, `":"` e `"—"` nas headlines e subtítulos; elimine contrastes encenados e revelações artificiais.
+- [ ] Revise todo o texto que será exibido: `title`, `h1`–`h6`, links, botões, labels, placeholders, `aria-label`, alertas, erros, toasts e mensagens. Remova emojis/pictogramas e setas decorativas e confira que nenhum `—` ou `–` estilístico foi introduzido.
+- [ ] Confirme que labels de ação nomeiam a ação real e que nenhum benefício, prazo, preço ou resultado foi inventado. Preserve hífens em palavras compostas e conteúdo exato fornecido pelo usuário.
 - [ ] Leia frases com mais de 20 palavras: corte gerúndios empilhados no final.
 - [ ] Aplique o **Teste da Troca**: se uma frase servir igualmente para o principal concorrente sem mudar uma palavra, reescreva com um fato único do produto.
 - [ ] Leia o texto em voz alta: qualquer trecho que soe como comunicado de imprensa ou post genérico de rede social deve ser simplificado.

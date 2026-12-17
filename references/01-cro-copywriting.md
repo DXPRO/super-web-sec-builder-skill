@@ -32,6 +32,23 @@ Se `.agents/product-marketing.md` (ou `.claude/product-marketing.md`) existir no
 2. **A afirmação é falseável (verdadeira ou falsa com base em fatos), e não adjetivo vazio?**
 3. **Um concorrente poderia colar essa frase idêntica no site dele?** Se sim, reescreva com o diferencial específico.
 
+### Regra rígida para títulos e microcopy de sites
+
+Aplique a regra universal de copy do `SKILL.md` também quando a tarefa parecer apenas visual. Toda frase nova de interface precisa descrever algo real e orientar a próxima ação sem enfeites:
+
+- **Títulos e subtítulos:** nomeie o produto, a tarefa, o público ou o resultado comprovável. Não inicie com emoji, seta, ícone Unicode ou travessão; não una slogans com `—` ou `–`.
+- **Botões e CTAs:** use um verbo claro e o objeto/resultado esperado. Não acrescente emojis, setas, exclamações decorativas ou travessões. Evite rótulos vagos como `Clique aqui`, `Enviar` ou `Saiba mais` quando a ação específica puder ser nomeada.
+- **Rótulos, campos e mensagens:** mantenha termos consistentes no fluxo. Diga o que aconteceu e, quando conhecido, o que a pessoa pode fazer em seguida. Não use `Algo deu errado` se a causa e a orientação forem conhecidas.
+- **Sem invenção:** não prometa gratuidade, rapidez, segurança, resultados ou funções sem evidência no briefing ou no produto. Quando faltar informação, pergunte ou sinalize `[NECESSÁRIO: dado real]`.
+- **Pontuação:** não use `—` nem `–` como pontuação na copy nova. Prefira ponto, vírgula, dois-pontos ou parênteses. Escreva intervalos como `de 14 a 30 dias`; preserve hífen ASCII em palavras compostas, identificadores e URLs.
+- **Exceção:** preserve literalmente uma string fornecida pelo usuário ou obrigatória por marca/lei. Não introduza emojis ou travessões porque um template, biblioteca ou texto de exemplo os contém.
+
+| Evite | Prefira, se verdadeiro e coerente com a ação |
+|---|---|
+| `🚀 Começar agora — grátis →` | `Criar conta grátis` |
+| `✨ Saiba mais` | `Ver como funciona` |
+| `Enviar` | `Salvar alterações` ou `Solicitar orçamento` |
+
 ---
 
 ## 3. Anatomia de Conversão (Dobra Principal e Fluxo da Página)
