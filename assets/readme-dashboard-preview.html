@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visão geral — Super Web &amp; Sec Builder</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b43;
+      --muted: #53677f;
+      --soft: #596b81;
+      --surface: #ffffff;
+      --canvas: #eef2f6;
+      --border: #dce4ec;
+      --nav: #142b43;
+      --nav-muted: #c0ccda;
+      --blue: #155eef;
+      --blue-soft: #edf4ff;
+      --teal: #087e8b;
+      --teal-soft: #e8f6f6;
+      --amber: #9a5b08;
+      --amber-soft: #fff5df;
+      --green: #26734d;
+      --green-soft: #eaf6ee;
+      --radius: 14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    .frame {
+      width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 246px minmax(0, 1fr);
+      background: var(--surface);
+      box-shadow: 0 18px 60px rgba(18, 40, 64, .12);
+      overflow: hidden;
+      border-radius: 18px;
+    }
+    aside {
+      min-height: 100%;
+      padding: 28px 18px 24px;
+      background: var(--nav);
+      color: #f8fbff;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 30px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      display: grid; place-items: center; background: #d9eef0; color: #0e5964;
+      font-size: 16px; font-weight: 800; letter-spacing: -.04em;
+    }
+    .brand-name { font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .brand-sub { margin-top: 3px; color: var(--nav-muted); font-size: 10px; letter-spacing: .08em; }
+    .nav-label { padding: 14px 12px 8px; color: #aebccd; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 5px; }
+    .nav-item { display: flex; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 9px; color: var(--nav-muted); font-size: 13px; font-weight: 550; }
+    .nav-item.active { background: #24415d; color: #fff; box-shadow: inset 3px 0 #55c1ce; }
+    .nav-glyph { width: 17px; height: 17px; display: grid; place-items: center; font-size: 13px; opacity: .92; }
+    .sidebar-note { margin-top: auto; padding: 14px; border: 1px solid #35516c; border-radius: 11px; background: #1a3550; }
+    .sidebar-note strong { display: block; font-size: 11px; margin-bottom: 5px; }
+    .sidebar-note span { color: #c5d1dd; font-size: 10px; line-height: 1.55; }
+
+    main { min-width: 0; padding: 0 34px 30px; background: #f8fafc; }
+    .topbar { height: 67px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .crumb { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+    .top-right { display: flex; align-items: center; gap: 15px; }
+    .demo-chip { padding: 7px 10px; border-radius: 99px; background: var(--amber-soft); color: #714204; font-size: 10px; font-weight: 700; letter-spacing: .03em; }
+    .user { width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center; background: #dce8f4; color: #294760; font-size: 10px; font-weight: 800; }
+    .content { padding: 28px 0 0; }
+    .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 23px; }
+    .eyebrow { margin: 0 0 8px; color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; color: var(--ink); font-size: 27px; line-height: 1.15; letter-spacing: -.04em; }
+    .lead { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 8px; background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .button .arrow { font-size: 14px; }
+
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 17px; }
+    .metric { min-height: 93px; padding: 15px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .metric-head { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 10px; font-weight: 650; }
+    .metric-icon { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 8px; color: #124e91; background: var(--blue-soft); font-size: 12px; font-weight: 800; }
+    .metric:nth-child(2) .metric-icon { color: var(--teal); background: var(--teal-soft); }
+    .metric:nth-child(3) .metric-icon { color: var(--amber); background: var(--amber-soft); }
+    .metric:nth-child(4) .metric-icon { color: var(--green); background: var(--green-soft); }
+    .metric-value { margin-top: 7px; font-size: 25px; font-weight: 760; letter-spacing: -.05em; line-height: 1; }
+    .metric-foot { margin-top: 6px; color: var(--soft); font-size: 9px; }
+
+    .panel { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 16px 18px 0; }
+    .panel-title { margin: 0; font-size: 13px; font-weight: 750; letter-spacing: -.01em; }
+    .panel-sub { margin: 5px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .panel-tag { padding: 6px 8px; border-radius: 6px; background: #f0f4f8; color: var(--muted); font-size: 9px; font-weight: 650; white-space: nowrap; }
+    .pipeline { margin: 16px 18px 18px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+    .phase { position: relative; min-height: 83px; padding: 13px 11px 11px; border: 1px solid var(--border); border-radius: 10px; background: #fbfcfe; }
+    .phase::after { content: ""; position: absolute; top: 26px; right: -10px; width: 10px; border-top: 1px solid #b7c5d4; }
+    .phase:last-child::after { display: none; }
+    .phase-number { display: block; color: var(--teal); font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+    .phase strong { display: block; margin-top: 7px; font-size: 11px; }
+    .phase span:last-child { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+
+    .lower-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 15px; margin-top: 15px; }
+    .module-list { padding: 9px 18px 15px; }
+    .module { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 10px 0; border-bottom: 1px solid #edf1f5; }
+    .module:last-child { border-bottom: 0; }
+    .module-code { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 8px; background: var(--teal-soft); color: #076772; font-size: 10px; font-weight: 800; }
+    .module:nth-child(2) .module-code { background: var(--blue-soft); color: #154d9b; }
+    .module:nth-child(3) .module-code { background: var(--amber-soft); color: #81510d; }
+    .module strong { display: block; font-size: 10px; }
+    .module small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .module-kind { color: var(--soft); font-size: 9px; white-space: nowrap; }
+    .checks { padding: 10px 18px 15px; }
+    .check { display: grid; grid-template-columns: 19px minmax(0, 1fr); gap: 9px; align-items: start; padding: 8px 0; color: var(--ink); font-size: 10px; line-height: 1.4; }
+    .check-mark { width: 17px; height: 17px; border: 1px solid #8cb7a0; border-radius: 50%; display: grid; place-items: center; color: var(--green); background: var(--green-soft); font-size: 10px; font-weight: 800; }
+    .check strong { font-weight: 700; }
+    .check small { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
+
+    .adapt { margin-top: 15px; padding: 14px 18px; display: grid; grid-template-columns: 1.15fr auto 1.45fr; align-items: center; gap: 15px; border: 1px solid #cfe1e7; border-radius: var(--radius); background: #f1f9fa; }
+    .adapt-label { color: #0d5a64; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .adapt-title { margin-top: 5px; font-size: 11px; font-weight: 750; }
+    .stack-pill { display: inline-block; margin: 7px 4px 0 0; padding: 5px 7px; border-radius: 6px; background: #fff; border: 1px solid #d4e3e7; color: #34566a; font-size: 9px; font-weight: 650; }
+    .adapt-arrow { color: #087e8b; font-size: 19px; font-weight: 700; }
+    .adapt-note { color: #3a5866; font-size: 9px; line-height: 1.5; }
+    .footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 16px; color: var(--muted); font-size: 9px; }
+    .footer strong { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      body { background: #fff; }
+      .frame { width: 100%; grid-template-columns: 1fr; border-radius: 0; }
+      aside { display: none; }
+      main { padding: 0 20px 24px; }
+      .metric-grid { grid-template-columns: repeat(2, 1fr); }
+      .lower-grid { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: 1fr; }
+      .phase { min-height: auto; }
+      .phase::after { display: none; }
+      .adapt { grid-template-columns: 1fr auto; }
+      .adapt-note { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <aside aria-label="Navegação do dashboard">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div><div class="brand-name">Super Web &amp; Sec</div><div class="brand-sub">BUILDER · SKILL</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav-list" aria-label="Principal">
+        <div class="nav-item active"><span class="nav-glyph" aria-hidden="true">▦</span>Visão geral</div>
+        <div class="nav-item"><span class="nav-glyph" aria-hidden="true">◫</span>Pipeline</div>
+        <div class="nav-item"><span class="nav-glyph" aria-hidden="true">◈</span>Design system</div>
+        <div class="nav-item"><span class="nav-glyph" aria-hidden="true">⌘</span>Segurança</div>
+      </nav>
+      <div class="nav-label">Recursos</div>
+      <nav class="nav-list" aria-label="Recursos">
+        <div class="nav-item"><span class="nav-glyph" aria-hidden="true">▤</span>Guias</div>
+        <div class="nav-item"><span class="nav-glyph" aria-hidden="true">↗</span>Templates</div>
+      </nav>
+      <div class="sidebar-note"><strong>Progressive disclosure</strong><span>Leia apenas os módulos relevantes para cada tarefa e mantenha o contexto focado.</span></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="crumb">SUPER WEB &amp; SEC BUILDER&nbsp; / &nbsp;OVERVIEW</div>
+        <div class="top-right"><span class="demo-chip">PREVIEW · DADOS DE DEMONSTRAÇÃO</span><span class="user" aria-label="Projeto DX">DX</span></div>
+      </header>
+      <div class="content">
+        <section class="page-head" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Workspace de engenharia web</p>
+            <h1 id="page-title">Visão geral da skill</h1>
+            <p class="lead">Um fluxo modular para planejar, construir e revisar interfaces web acessíveis e seguras.</p>
+          </div>
+          <div class="button">Explorar os guias <span class="arrow" aria-hidden="true">↗</span></div>
+        </section>
+
+        <section class="metric-grid" aria-label="Escopo documentado">
+          <article class="metric"><div class="metric-head"><span>Fases de trabalho</span><span class="metric-icon" aria-hidden="true">05</span></div><div class="metric-value">05</div><div class="metric-foot">Fluxo sob demanda</div></article>
+          <article class="metric"><div class="metric-head"><span>Guias de referência</span><span class="metric-icon" aria-hidden="true">08</span></div><div class="metric-value">08</div><div class="metric-foot">5 centrais + 3 especializados</div></article>
+          <article class="metric"><div class="metric-head"><span>Stacks listados</span><span class="metric-icon" aria-hidden="true">↔</span></div><div class="metric-value">06</div><div class="metric-foot">De HTML puro a Vue</div></article>
+          <article class="metric"><div class="metric-head"><span>Referência AppSec</span><span class="metric-icon" aria-hidden="true">✓</span></div><div class="metric-value" style="font-size:21px">ASVS 5.0.0</div><div class="metric-foot">Requisitos verificáveis</div></article>
+        </section>
+
+        <section class="panel" aria-labelledby="pipeline-title">
+          <div class="panel-head"><div><h2 class="panel-title" id="pipeline-title">Pipeline de criação</h2><p class="panel-sub">Cada fase entra quando a tarefa precisa dela.</p></div><span class="panel-tag">5 FASES</span></div>
+          <div class="pipeline">
+            <article class="phase"><span class="phase-number">FASE 01</span><strong>Estratégia</strong><span>CRO &amp; copy</span></article>
+            <article class="phase"><span class="phase-number">FASE 02</span><strong>Humanização</strong><span>Revisão anti-IA</span></article>
+            <article class="phase"><span class="phase-number">FASE 03</span><strong>Interface</strong><span>UI &amp; design system</span></article>
+            <article class="phase"><span class="phase-number">FASE 04</span><strong>Semântica</strong><span>SEO &amp; acessibilidade</span></article>
+            <article class="phase"><span class="phase-number">FASE 05</span><strong>AppSec</strong><span>Revisão defensiva</span></article>
+          </div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel" aria-labelledby="modules-title">
+            <div class="panel-head"><div><h2 class="panel-title" id="modules-title">Módulos especializados</h2><p class="panel-sub">Aprofundamento carregado conforme o produto.</p></div><span class="panel-tag">REFERENCES 06–08</span></div>
+            <div class="module-list">
+              <div class="module"><span class="module-code">06</span><span><strong>Dashboards</strong><small>KPIs · filtros · estados · tabelas</small></span><span class="module-kind">UX</span></div>
+              <div class="module"><span class="module-code">07</span><span><strong>Design system</strong><small>Tokens · temas · componentes · testes</small></span><span class="module-kind">UI</span></div>
+              <div class="module"><span class="module-code">08</span><span><strong>Reuso de templates</strong><small>Licença · stack · adaptação visual</small></span><span class="module-kind">STACK</span></div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="quality-title">
+            <div class="panel-head"><div><h2 class="panel-title" id="quality-title">Portões de qualidade</h2><p class="panel-sub">Critérios da skill, não resultados de testes executados.</p></div><span class="panel-tag">CHECKLIST</span></div>
+            <div class="checks">
+              <div class="check"><span class="check-mark" aria-hidden="true">✓</span><span><strong>Dados com contexto</strong><small>Origem, período, unidade e atualização.</small></span></div>
+              <div class="check"><span class="check-mark" aria-hidden="true">✓</span><span><strong>Estados explícitos</strong><small>Loading, vazio, erro e dados parciais.</small></span></div>
+              <div class="check"><span class="check-mark" aria-hidden="true">✓</span><span><strong>Acessibilidade medida</strong><small>Contraste por par, teclado e foco visível.</small></span></div>
+              <div class="check"><span class="check-mark" aria-hidden="true">✓</span><span><strong>Autorização no servidor</strong><small>Oculte interface não basta para proteger dados.</small></span></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="adapt" aria-label="Adaptação entre stacks">
+          <div><div class="adapt-label">Adaptação entre stacks</div><div class="adapt-title">Inspire-se na UI. Reimplemente no stack do projeto.</div><span class="stack-pill">Next.js</span><span class="stack-pill">React</span><span class="stack-pill">MUI</span></div>
+          <span class="adapt-arrow" aria-hidden="true">→</span>
+          <div><div class="adapt-title">PHP + HTML + CSS + JavaScript</div><div class="adapt-note">Hierarquia visual e interação são recriadas com tecnologia nativa do destino; lógica React e autenticação de demonstração não são transplantadas.</div></div>
+        </section>
+        <footer class="footer"><span><strong>Fonte:</strong> estrutura e guias deste repositório.</span><span>Preview estático · números descrevem o conteúdo, não telemetria.</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="#portugues-pt-br">
-  <img src="./assets/hero-banner.svg" alt="Super Web and Sec Builder Skill — Pipeline modular em 5 fases para CRO, Anti-IA, dashboards, design systems, SEO e AppSec" width="100%">
+  <img src="./assets/readme-dashboard-preview.png" alt="Preview estático de um dashboard com visão geral das cinco fases, oito guias, módulos especializados e critérios de qualidade da skill" width="100%">
 </a>
 
 <br>
@@ -27,20 +27,20 @@
 
 <a id="portugues-pt-br"></a>
 
-## Por que esta skill existe (e por que você vê páginas que parecem feitas em série)
+## Painel de apresentação
 
-Agentes de código costumam cometer três erros ao construir sites e sistemas web: aplicam o mesmo visual genérico (gradientes roxos e cards iguais), escrevem textos cheios de frases feitas de IA e entregam formulários ou APIs sem checagem básica de XSS, IDOR ou vazamento de chaves.
+O preview acima aplica os padrões de hierarquia, KPIs contextualizados, módulos sob demanda e portões de qualidade descritos nesta skill. A composição é estática; os números representam a estrutura documentada do repositório, não telemetria ou testes executados.
 
-Quando você junta muitos guias em um único prompt, o modelo perde foco e gasta contexto antes de escrever a primeira linha de código. O **`super-web-sec-builder`** usa um orquestrador leve ([`SKILL.md`](SKILL.md)), **5 manuais centrais** e **3 módulos especializados** na pasta `references/`, carregados apenas quando a tarefa pede.
+O **`super-web-sec-builder`** combina um orquestrador leve ([`SKILL.md`](SKILL.md)), cinco manuais centrais e três módulos especializados em `references/`. O agente carrega os guias necessários para a tarefa em vez de abrir tudo de uma vez.
 
-<table>
-  <tr>
-    <td align="center" width="25%"><strong>5 fases</strong><br><sub>Orquestradas sob demanda</sub></td>
-    <td align="center" width="25%"><strong>5 + 3 referências</strong><br><sub>Manuais centrais e módulos específicos</sub></td>
-    <td align="center" width="25%"><strong>13 paletas de partida</strong><br><sub>Contraste medido nos pares realmente usados</sub></td>
-    <td align="center" width="25%"><strong>Zero dependências</strong><br><sub>Sem Python ou scripts extras</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <a href="SKILL.md"><strong>Orquestrador</strong></a> &nbsp;·&nbsp;
+  <a href="references/06-dashboard-patterns.md"><strong>Dashboards</strong></a> &nbsp;·&nbsp;
+  <a href="references/07-design-system.md"><strong>Design System</strong></a> &nbsp;·&nbsp;
+  <a href="references/08-template-reuse.md"><strong>Reuso de templates</strong></a>
+</p>
+
+<p align="center"><sub><a href="assets/readme-dashboard-preview.html">Ver a fonte HTML do preview</a></sub></p>
 
 ---
 
@@ -164,9 +164,9 @@ Clique em qualquer fase abaixo para inspecionar as regras exatas aplicadas ao se
       <td><code>F1 → F2 → F3 → F4 → F5</code></td>
     </tr>
     <tr>
-      <td><strong>Dashboard / Sistema</strong></td>
-      <td><em>"Construa um painel administrativo em React e Tailwind com upload de anexos e tabela de pedidos seguindo <code>super-web-sec-builder</code>."</em></td>
-      <td><code>F3 → F4* → F5</code></td>
+      <td><strong>Dashboard PHP (teste dos módulos 06–08)</strong></td>
+      <td><em>"Crie um dashboard responsivo de pedidos em PHP com HTML/CSS/JS puro, usando Materio apenas como referência visual. Inclua KPIs definidos, filtros, tabela paginada, estados de carregamento/vazio/erro, versão mobile e autorização no servidor. Identifique dados fictícios como demonstração."</em></td>
+      <td><code>F3 → F4 → F5</code></td>
     </tr>
     <tr>
       <td><strong>Auditoria / Bug Fix</strong></td>
